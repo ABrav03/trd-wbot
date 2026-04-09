@@ -1,0 +1,14 @@
+# Development overrides — NOT committed with secrets
+# Used automatically by docker compose up
+services:
+  wbot:
+    build:
+      target: builder
+    command: ["npx", "tsx", "watch", "src/main.ts"]
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - wbot-sessions:/app/sessions
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug

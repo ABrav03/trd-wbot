@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+sessions/
+*.auth_info*
+*.key
+coverage/
+.DS_Store
