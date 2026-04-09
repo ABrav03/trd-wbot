@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM node:20-alpine AS base
 WORKDIR /app
-ENV NODE_ENV=production
 
 # ---- deps ----
 FROM base AS deps
+ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 
@@ -18,6 +18,7 @@ RUN npm run build
 
 # ---- runtime ----
 FROM base AS runtime
+ENV NODE_ENV=production
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 COPY --from=deps /app/node_modules ./node_modules

@@ -9,13 +9,17 @@ export const configSchema = z.object({
   SESSION_DIR: z.string().default('/app/sessions'),
 });
 
-const parsed = configSchema.safeParse(process.env);
+export function parseConfig(env: NodeJS.ProcessEnv) {
+  const parsed = configSchema.safeParse(env);
 
-if (!parsed.success) {
-  console.error('❌ Invalid environment configuration:');
-  console.error(parsed.error.flatten().fieldErrors);
-  process.exit(1);
+  if (!parsed.success) {
+    throw new Error(
+      `Invalid environment configuration: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`
+    );
+  }
+
+  return parsed.data;
 }
 
-export const config = parsed.data;
+export const config = parseConfig(process.env);
 export type Config = typeof config;
